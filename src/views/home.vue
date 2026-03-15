@@ -20,8 +20,8 @@ export default {
     const SearchMovies = () => {
       if (search.value != "") {
         fetch(`https://www.omdbapi.com/?apikey=94a4025e&s=${search.value}`)
-          .then(response => response.json())
-          .then(data => {
+          .then((response) => response.json())
+          .then((data) => {
             movies.value = data.Search;
             search.value = "";
           });
@@ -37,7 +37,7 @@ export default {
     <div class="feature-card">
       <Router-link to="/movie/tt2527338">
         <img
-          src="https://m.media-amazon.com/images/M/MV5BODg5ZTNmMTUtYThlNy00NjljLWE0MGUtYmQ1NDg4NWU5MjQ1XkEyXkFqcGc@._V1_SX300.jpg"
+          src="https://m.media-amazon.com/images/M/MV5BODg5ZTNmMTUtYThlNy00NjljLWE0MGUtYmQ1NDg4NWU5MjQ1XkEyXkFqcGc@._V1_.jpg"
           alt="Mufasa: Lion king"
           class="feature-img"
         />
@@ -82,8 +82,12 @@ export default {
     .feature-img {
       display: block;
       width: 100%;
-      height: 350px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+      max-height: 70vh;
       object-fit: cover;
+      object-position: center;
 
       position: relative;
       z-index: 0;
